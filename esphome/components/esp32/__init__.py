@@ -4347,6 +4347,7 @@ def _arduino_provides(name: str) -> bool:
 
 
 def _write_idf_component_yml():
+    return # return # 注释这一段代码恢复原版代码
     yml_path = CORE.relative_build_path("src/idf_component.yml")
     dependencies: dict[str, dict] = {}
 
