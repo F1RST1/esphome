@@ -236,6 +236,13 @@ or the external_components feature.
 
 
 def copy_src_tree():
+    platform = "esphome.components." + CORE.target_platform # 注释这一段恢复原版代码
+    try: # 注释这一段恢复原版代码
+        module = importlib.import_module(platform) # 注释这一段恢复原版代码
+        module.copy_files() # 注释这一段恢复原版代码
+    except AttributeError: # 注释这一段恢复原版代码
+        pass # 注释这一段恢复原版代码
+    return  # return # 注释这一段恢复原版代码
     source_files: list[loader.FileResource] = []
     for _, component in iter_components(CORE.config):
         source_files += component.resources
@@ -533,6 +540,8 @@ def _reset_line_directives(text: str, path: Path) -> str:
 
 
 def write_cpp(code_s):
+    copy_src_tree() # 注释这一段代码恢复原版代码
+    return # return # 注释这一段代码恢复原版代码
     path = CORE.relative_src_path("main.cpp")
     if path.is_file():
         text = read_file(path)
@@ -577,6 +586,7 @@ def clean_cmake_cache():
 
 
 def clean_build(clear_pio_cache: bool = True, *, full: bool = False):
+    return # return # 注释这一段代码恢复原版代码
     """Remove build artifacts.
 
     By default only the compiled outputs are removed (``.pioenvs`` /
